@@ -156,7 +156,20 @@ export default function StockConfig({ stock, options, onStockChange, onOptionsCh
             </div>
           </div>
 
-          <div className="stock-divider"></div>
+          {/* Save offcuts toggle — inline, no extra height */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 0 2px' }}>
+            <label style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', userSelect: 'none' }}>
+              <input
+                type="checkbox"
+                checked={options.saveOffcuts !== false}
+                onChange={(e) => updateOption('saveOffcuts', e.target.checked)}
+                style={{ accentColor: 'var(--accent)', width: '13px', height: '13px', cursor: 'pointer' }}
+              />
+              Guardar retazos al optimizar
+            </label>
+          </div>
+
+          <div className="stock-divider" />
 
           {/* Pricing */}
           <div className="stock-grid">

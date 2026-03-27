@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react';
-import { Package, Search, X, Pencil, Trash2, Check, Plus } from 'lucide-react';
+import { Package, Search, X, Pencil, Trash2, Check, Plus, ChevronLeft, ChevronRight } from 'lucide-react';
+
+const ITEMS_PER_PAGE = 10;
 
 export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onClear, onToggleSelect, onAdd }) {
   const [search, setSearch] = useState('');
@@ -10,6 +12,8 @@ export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onC
   const [editingId, setEditingId] = useState(null);
   const [editData, setEditData] = useState({});
   const [showAddForm, setShowAddForm] = useState(false);
+  const [page, setPage] = useState(1);
+  const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [newOffcut, setNewOffcut] = useState({
     name: '', width: '', height: '', thickness: 18, grain: 'none', brand: '', color: '', material: 'Melamina', notes: '',
   });
@@ -34,6 +38,13 @@ export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onC
       return true;
     });
   }, [offcuts, search, filterBrand, filterColor, filterThickness, filterGrain]);
+
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+  const currentPage = Math.min(page, totalPages);
+  const paginated = filtered.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+
+  const resetPage = () => setPage(1);
 
   const selectedCount = offcuts.filter(o => o.selected).length;
   const selectedArea = offcuts.filter(o => o.selected).reduce((s, o) => s + (o.area || 0), 0);
@@ -107,23 +118,23 @@ export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onC
               type="text"
               placeholder="Buscar por dimensión, marca, color..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => { setSearch(e.target.value); resetPage(); }}
               className="retazos-search-input"
             />
           </div>
-          <select value={filterBrand} onChange={(e) => setFilterBrand(e.target.value)} className="retazos-filter-select">
+          <select value={filterBrand} onChange={(e) => { setFilterBrand(e.target.value); resetPage(); }} className="retazos-filter-select">
             <option value="">Todas las marcas</option>
             {brands.map(b => <option key={b} value={b}>{b}</option>)}
           </select>
-          <select value={filterColor} onChange={(e) => setFilterColor(e.target.value)} className="retazos-filter-select">
+          <select value={filterColor} onChange={(e) => { setFilterColor(e.target.value); resetPage(); }} className="retazos-filter-select">
             <option value="">Todos los colores</option>
             {colors.map(c => <option key={c} value={c}>{c}</option>)}
           </select>
-          <select value={filterThickness} onChange={(e) => setFilterThickness(e.target.value)} className="retazos-filter-select">
+          <select value={filterThickness} onChange={(e) => { setFilterThickness(e.target.value); resetPage(); }} className="retazos-filter-select">
             <option value="">Todo espesor</option>
             {thicknesses.map(t => <option key={t} value={t}>{t}mm</option>)}
           </select>
-          <select value={filterGrain} onChange={(e) => setFilterGrain(e.target.value)} className="retazos-filter-select">
+          <select value={filterGrain} onChange={(e) => { setFilterGrain(e.target.value); resetPage(); }} className="retazos-filter-select">
             <option value="">Toda veta</option>
             <option value="none">Sin veta</option>
             <option value="horizontal">Horizontal</option>
@@ -146,9 +157,12 @@ export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onC
                   <th className="retazos-th-check">
                     <input
                       type="checkbox"
-                      checked={filtered.length > 0 && filtered.every(o => o.selected)}
-                      onChange={selectAll}
-                      title="Seleccionar/deseleccionar todos"
+                      checked={paginated.length > 0 && paginated.every(o => o.selected)}
+                      onChange={() => {
+                        const allSelected = paginated.every(o => o.selected);
+                        paginated.forEach(o => { if (o.selected === allSelected) onToggleSelect(o.id); });
+                      }}
+                      title="Seleccionar/deseleccionar página"
                     />
                   </th>
                   <th>Nombre</th>
@@ -164,7 +178,7 @@ export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onC
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((o) => (
+                {paginated.map((o) => (
                   editingId === o.id ? (
                     <tr key={o.id} className="retazos-row retazos-row-editing">
                       <td></td>
@@ -260,11 +274,67 @@ export default function RetazosModal({ offcuts, onClose, onUpdate, onRemove, onC
               <Plus size={14} /> Agregar Manual
             </button>
             {offcuts.length > 0 && (
-              <button className="retazos-footer-btn retazos-clear-btn" onClick={onClear}>
-                <Trash2 size={13} /> Limpiar todos
-              </button>
+              <>
+                <button className="retazos-footer-btn retazos-clear-btn" onClick={() => setShowClearConfirm(true)}>
+                  <Trash2 size={13} /> Limpiar todos
+                </button>
+                {showClearConfirm && (
+                  <div style={{
+                    position: 'absolute', bottom: '56px', left: '16px',
+                    background: 'var(--bg-primary)', border: '1px solid var(--border-color)',
+                    borderRadius: '10px', padding: '12px 16px', boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+                    display: 'flex', flexDirection: 'column', gap: '8px', zIndex: 10, minWidth: '220px',
+                  }}>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>¿Eliminar todos los retazos?</span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Esta acción no se puede deshacer.</span>
+                    <div style={{ display: 'flex', gap: '6px', marginTop: '2px' }}>
+                      <button
+                        style={{
+                          flex: 1, padding: '5px 0', borderRadius: '6px', border: 'none',
+                          background: '#ef4444', color: '#fff', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
+                        }}
+                        onClick={() => { onClear(); setShowClearConfirm(false); }}
+                      >
+                        Sí, eliminar
+                      </button>
+                      <button
+                        style={{
+                          flex: 1, padding: '5px 0', borderRadius: '6px',
+                          border: '1px solid var(--border-color)', background: 'var(--bg-secondary)',
+                          color: 'var(--text-secondary)', fontSize: '12px', cursor: 'pointer',
+                        }}
+                        onClick={() => setShowClearConfirm(false)}
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
+
+          {/* Pagination controls */}
+          {totalPages > 1 && (
+            <div className="modal-pagination">
+              <button className="pagination-btn" disabled={currentPage <= 1} onClick={() => setPage(p => p - 1)}>
+                <ChevronLeft size={13} />
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => (
+                <button
+                  key={i + 1}
+                  className={`pagination-btn ${currentPage === i + 1 ? 'active' : ''}`}
+                  onClick={() => setPage(i + 1)}
+                >
+                  {i + 1}
+                </button>
+              ))}
+              <button className="pagination-btn" disabled={currentPage >= totalPages} onClick={() => setPage(p => p + 1)}>
+                <ChevronRight size={13} />
+              </button>
+            </div>
+          )}
+
           <div className="retazos-footer-right">
             {selectedCount > 0 && (
               <span className="retazos-selected-info">

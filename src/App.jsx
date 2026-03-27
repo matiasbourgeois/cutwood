@@ -132,7 +132,7 @@ export default function App() {
   const [confirmType, setConfirmType] = useState(null); // 'reoptimize' | 'offcuts'
   const [pendingOptimize, setPendingOptimize] = useState(null);
   const [showRetazosModal, setShowRetazosModal] = useState(false);
-  const [theme, setTheme] = useState(() => localStorage.getItem('cutwood-theme') || 'dark');
+  const [theme, setTheme] = useState(() => localStorage.getItem('cutwood-theme') || 'light');
 
   // Apply theme to DOM
   useEffect(() => {
@@ -295,38 +295,39 @@ export default function App() {
         setResult(optimResult);
         setCurrentBoardIndex(0);
 
-        // Save new offcuts from results
+        // Save new offcuts from results (only if saveOffcuts option is enabled)
         const newOffcuts = [];
-        optimResult.boards.forEach((board, idx) => {
-          if (board.offcuts && board.offcuts.length > 0) {
-            // If this board was an offcut, inherit brand/color/material from the parent
-            const parentOffcut = board.isOffcut && board.offcutId
-              ? selectedOff.find(o => o.id === board.offcutId)
-              : null;
-            board.offcuts.forEach((oc, ocIdx) => {
-              const boardLabel = board.isOffcut ? `R${idx + 1}` : `T${idx + 1}`;
-              const letterSuffix = String.fromCharCode(65 + ocIdx); // A, B, C...
-              newOffcuts.push({
-                name: `Retazo ${boardLabel}-${letterSuffix}`,
-                width: oc.width,
-                height: oc.height,
-                thickness: parentOffcut?.thickness || stock.thickness || 18,
-                grain: parentOffcut?.grain || stock.grain || 'none',
-                brand: parentOffcut?.brand || '',
-                color: parentOffcut?.color || '',
-                material: parentOffcut?.material || '',
-                source: `${projectName || 'Proyecto'} - ${board.isOffcut ? 'Retazo' : 'Tablero'} ${idx + 1}`,
+        if (options.saveOffcuts !== false) {
+          optimResult.boards.forEach((board, idx) => {
+            if (board.offcuts && board.offcuts.length > 0) {
+              const parentOffcut = board.isOffcut && board.offcutId
+                ? selectedOff.find(o => o.id === board.offcutId)
+                : null;
+              board.offcuts.forEach((oc, ocIdx) => {
+                const boardLabel = board.isOffcut ? `R${idx + 1}` : `T${idx + 1}`;
+                const letterSuffix = String.fromCharCode(65 + ocIdx);
+                newOffcuts.push({
+                  name: `Retazo ${boardLabel}-${letterSuffix}`,
+                  width: oc.width,
+                  height: oc.height,
+                  thickness: parentOffcut?.thickness || stock.thickness || 18,
+                  grain: parentOffcut?.grain || stock.grain || 'none',
+                  brand: parentOffcut?.brand || '',
+                  color: parentOffcut?.color || '',
+                  material: parentOffcut?.material || '',
+                  source: `${projectName || 'Proyecto'} - ${board.isOffcut ? 'Retazo' : 'Tablero'} ${idx + 1}`,
+                });
               });
-            });
-          }
-        });
+            }
+          });
+        }
 
         // Consume used offcuts
         if (optimResult.consumedOffcutIds && optimResult.consumedOffcutIds.length > 0) {
           consumeOffcuts(optimResult.consumedOffcutIds);
         }
 
-        // Save new offcuts
+        // Save new offcuts (or just refresh list)
         if (newOffcuts.length > 0) {
           const updated = saveOffcuts(newOffcuts);
           setOffcuts(updated);

@@ -3034,6 +3034,7 @@ body {
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  position: relative;
 }
 
 .retazos-footer-left, .retazos-footer-right { display: flex; align-items: center; gap: 8px; }
@@ -3315,4 +3316,47 @@ input:focus, select:focus, textarea:focus {
     min-width: 32px;
     min-height: 32px;
   }
+}
+
+/* ── Pagination (shared by HistoryModal + RetazosModal) ── */
+.modal-pagination {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  justify-content: center;
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+}
+
+.pagination-btn.active {
+  background: var(--accent-primary);
+  color: #fff;
+  border-color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
