@@ -71,8 +71,8 @@ export default function CutSequence({ cutSequence, hoveredCut, onHoverCut }) {
                     )}
                   </div>
                   <div className="cut-step-detail-v2">
-                    A {cut.position}mm desde {cut.type === 'horizontal' ? 'arriba' : 'izquierda'}
-                    {cut.kerf > 0 && <span className="cut-step-kerf"> · kerf {cut.kerf}mm</span>}
+                    A {cut.relPosition ?? cut.position}mm desde {cut.type === 'horizontal' ? 'arriba' : 'izquierda'}
+                    {cut.kerf > 0 && <span className="cut-step-kerf">· kerf {cut.kerf}mm</span>}
                   </div>
                 </div>
               </div>

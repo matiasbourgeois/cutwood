@@ -537,7 +537,10 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
       isOffcut: board.isOffcut || false,
       offcutSource: board.offcutSource || null,
       pieces: board.pieces,
-      cutSequence: generateHierarchicalCutSequence(board, kerf, edgeTrim, allOffcutsForCuts),
+      // ── CUT SEQUENCE: V2 active (V-first recursive guillotine partitioning)
+      // To revert to V1: comment line below, uncomment the original generateHierarchicalCutSequence call
+      cutSequence: generateCutSequenceV2(board, kerf, edgeTrim, displayOffcuts),
+      // cutSequence: generateHierarchicalCutSequence(board, kerf, edgeTrim, allOffcutsForCuts),
       utilization: board.bin.getUtilization(),
       wasteArea: board.bin.getWasteArea(),
       offcuts: displayOffcuts,
@@ -667,6 +670,207 @@ function detectStripsFromExpanded(expandedPieces, boardWidth, boardHeight, kerf)
 //   PEEL CUT: one side has piece(s), other is waste → extract piece, remainder is new panel
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// CUT SEQUENCE V2 — Industry-standard Recursive Guillotine Partitioning
+// Replaces generateHierarchicalCutSequence. Old function kept intact below for
+// easy rollback. To revert: change line ~540 back to generateHierarchicalCutSequence.
+// ═══════════════════════════════════════════════════════════════════════════════
+function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = []) {
+  const cuts = [];
+  let cutNumber = 1;
+  const realPieces = board.pieces;
+  if (!realPieces || !realPieces.length) return cuts;
+
+  const MIN_USABLE_OFFCUT = 50;
+
+  const protected_ = [
+    ...realPieces.map((p, i) => ({
+      x: p.x, y: p.y, w: p.placedWidth, h: p.placedHeight,
+      isOffcut: false, idx: i, name: p.name,
+    })),
+    ...displayOffcuts
+      .filter(o => o.width >= MIN_USABLE_OFFCUT && o.height >= MIN_USABLE_OFFCUT)
+      .map((o, i) => ({
+        x: o.x, y: o.y, w: o.width, h: o.height,
+        isOffcut: true, idx: realPieces.length + i, name: 'Retazo',
+      })),
+  ];
+
+  function inRegion(region) {
+    return protected_.filter(it =>
+      it.x + it.w > region.left && it.x < region.right &&
+      it.y + it.h > region.top  && it.y < region.bottom
+    );
+  }
+
+  function realInRegion(region) {
+    return inRegion(region).filter(it => !it.isOffcut);
+  }
+
+  function validCut(items, type, pos) {
+    for (const it of items) {
+      if (type === 'vertical') {
+        if (it.x < pos && it.x + it.w > pos + kerf) return false;
+      } else {
+        if (it.y < pos && it.y + it.h > pos + kerf) return false;
+      }
+    }
+    return true;
+  }
+
+  function throughCuts(region, items, type) {
+    const isV = type === 'vertical';
+    const lo = isV ? region.left : region.top;
+    const hi = isV ? region.right : region.bottom;
+
+    const rightEdges = new Set(items.map(it => isV ? it.x + it.w : it.y + it.h));
+    const candidates = new Set();
+    for (const it of items) {
+      const r = isV ? it.x + it.w : it.y + it.h;
+      const l = isV ? it.x : it.y;
+      if (r > lo && r < hi) candidates.add(r);
+      if (l > lo + kerf && l < hi) candidates.add(l);
+    }
+
+    const valid = [...candidates].filter(pos => validCut(items, type, pos));
+    const sorted = valid.sort((a, b) => a - b);
+    const kept = [];
+    let i = 0;
+    while (i < sorted.length) {
+      let j = i + 1;
+      while (j < sorted.length && sorted[j] - sorted[j - 1] <= kerf) j++;
+      const group = sorted.slice(i, j);
+      const rEdge = group.find(p => rightEdges.has(p));
+      kept.push(rEdge !== undefined ? rEdge : group[group.length - 1]);
+      i = j;
+    }
+
+    // Keep cuts where at least one side has items (includes trim cuts)
+    return kept.filter(pos => {
+      const left  = isV ? items.filter(it => it.x + it.w <= pos + kerf) : items.filter(it => it.y + it.h <= pos + kerf);
+      const right = isV ? items.filter(it => it.x >= pos) : items.filter(it => it.y >= pos);
+      return left.length > 0 || right.length > 0;
+    });
+  }
+
+  function split2(region, type, pos) {
+    if (type === 'vertical') {
+      return [
+        { left: region.left, right: pos,         top: region.top, bottom: region.bottom },
+        { left: pos + kerf,  right: region.right, top: region.top, bottom: region.bottom },
+      ].filter(r => r.right > r.left);
+    } else {
+      return [
+        { left: region.left, right: region.right, top: region.top,    bottom: pos },
+        { left: region.left, right: region.right, top: pos + kerf, bottom: region.bottom },
+      ].filter(r => r.bottom > r.top);
+    }
+  }
+
+  function splitAll(region, type, positions) {
+    const zones = [];
+    let start = type === 'vertical' ? region.left : region.top;
+    for (const pos of positions) {
+      const zone = type === 'vertical'
+        ? { left: start, right: pos, top: region.top, bottom: region.bottom }
+        : { left: region.left, right: region.right, top: start, bottom: pos };
+      if (type === 'vertical' ? zone.right > zone.left : zone.bottom > zone.top) zones.push(zone);
+      start = pos + kerf;
+    }
+    const last = type === 'vertical'
+      ? { left: start, right: region.right, top: region.top, bottom: region.bottom }
+      : { left: region.left, right: region.right, top: start, bottom: region.bottom };
+    if (type === 'vertical' ? last.right > last.left : last.bottom > last.top) zones.push(last);
+    return zones;
+  }
+
+  function emitV2(region, type, pos, items, depth) {
+    const pw = region.right - region.left;
+    const ph = region.bottom - region.top;
+    const relPos = type === 'vertical' ? pos - region.left : pos - region.top;
+    const dir = type === 'vertical' ? 'V' : 'H';
+    const subRegions = split2(region, type, pos);
+    const sub0Real = subRegions[0] ? realInRegion(subRegions[0]).length : 0;
+    const sub1Real = subRegions[1] ? realInRegion(subRegions[1]).length : 0;
+    const hasSurplus = (subRegions[0] && sub0Real === 0) || (subRegions[1] && sub1Real === 0);
+    const level = Math.min(depth + 1, 3);
+    const adj = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      if (type === 'vertical') {
+        if (Math.abs(it.x + it.w - pos) <= kerf || Math.abs(it.x - pos) <= kerf) adj.push(it.idx);
+      } else {
+        if (Math.abs(it.y + it.h - pos) <= kerf || Math.abs(it.y - pos) <= kerf) adj.push(it.idx);
+      }
+    }
+    let desc = `Corte ${cutNumber}: ${dir}@${relPos}mm en panel ${pw}×${ph}`;
+    if (hasSurplus) desc += ' · surplus';
+    cuts.push({
+      number: cutNumber++,
+      type,
+      position: pos,
+      relPosition: relPos,
+      level,
+      description: desc,
+      kerf,
+      region: { left: region.left, right: region.right, top: region.top, bottom: region.bottom },
+      panelWidth: pw,
+      panelHeight: ph,
+      affectedPieceIndices: adj,
+      isRetazo: hasSurplus,
+    });
+    return subRegions;
+  }
+
+  function recurseV2(region, depth) {
+    if (depth > 60) return;
+    const items = inRegion(region);
+    if (items.length === 0) return;
+    if (items.length === 1) {
+      const it = items[0];
+      const itR = it.x + it.w, itB = it.y + it.h;
+      if (itR < region.right - kerf) emitV2(region, 'vertical',   itR, items, depth);
+      if (itB < region.bottom - kerf) emitV2(region, 'horizontal', itB, items, depth);
+      return;
+    }
+    const vCuts = throughCuts(region, items, 'vertical');
+    const hCuts = throughCuts(region, items, 'horizontal');
+    if (vCuts.length > 0) {
+      for (const pos of vCuts.sort((a, b) => a - b)) emitV2(region, 'vertical', pos, items, depth);
+      for (const strip of splitAll(region, 'vertical', vCuts)) recurseV2(strip, depth + 1);
+      return;
+    }
+    if (hCuts.length > 0) {
+      for (const pos of hCuts.sort((a, b) => a - b)) emitV2(region, 'horizontal', pos, items, depth);
+      for (const strip of splitAll(region, 'horizontal', hCuts)) recurseV2(strip, depth + 1);
+      return;
+    }
+    // Fallback: best single cut
+    const cands = [];
+    for (const it of items) {
+      for (const [type, pList] of [['vertical',[it.x+it.w,it.x]],['horizontal',[it.y+it.h,it.y]]]) {
+        for (const pos of pList) {
+          const lo = type==='vertical'?region.left:region.top;
+          const hi = type==='vertical'?region.right:region.bottom;
+          if (pos<=lo||pos>=hi||!validCut(items,type,pos)) continue;
+          const lc = type==='vertical'?items.filter(i=>i.x+i.w<=pos+kerf).length:items.filter(i=>i.y+i.h<=pos+kerf).length;
+          const rc = type==='vertical'?items.filter(i=>i.x>=pos).length:items.filter(i=>i.y>=pos).length;
+          if (lc>0||rc>0) cands.push({type,pos,score:lc+rc,vFirst:type==='vertical'});
+        }
+      }
+    }
+    if (!cands.length) return;
+    cands.sort((a,b)=>(b.vFirst-a.vFirst)||(b.score-a.score));
+    const best=cands[0];
+    const subs=emitV2(region,best.type,best.pos,items,depth);
+    for (const sub of subs) recurseV2(sub,depth+1);
+  }
+
+  recurseV2({ left: 0, right: board.stockWidth, top: 0, bottom: board.stockHeight }, 0);
+  return cuts;
+}
+
+// ── V1 (original) — kept for easy rollback ──────────────────────────────────
 function generateHierarchicalCutSequence(board, kerf, edgeTrim, offcuts = []) {
   const cuts = [];
   let cutNumber = 1;
