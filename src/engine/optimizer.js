@@ -1,5 +1,5 @@
-/**
- * CutWood Optimizer v3 Ã¢â‚¬â€ Multi-Heuristic Best-of-N + MaxRects
+﻿/**
+ * CutWood Optimizer v3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Multi-Heuristic Best-of-N + MaxRects
  *
  * Strategy:
  * 1. Generate N configurations:
@@ -40,7 +40,7 @@ function effectiveRotated(piece, binRotated) {
   return fr !== binRotated;
 }
 
-// Ã¢â€â‚¬Ã¢â€â‚¬ Sort comparators Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Sort comparators ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
 function getSortComparator(order) {
   switch (order) {
@@ -82,7 +82,7 @@ function getStripSortComparator(order) {
   }
 }
 
-// Ã¢â€â‚¬Ã¢â€â‚¬ Create the right bin type Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Create the right bin type ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
 function createBin(width, height, kerf, binType, heuristic, splitRule) {
   if (binType === 'maxrects') {
@@ -91,7 +91,7 @@ function createBin(width, height, kerf, binType, heuristic, splitRule) {
   return new GuillotineBin(width, height, kerf, heuristic, splitRule);
 }
 
-// Ã¢â€â‚¬Ã¢â€â‚¬ Core packing pass Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Core packing pass ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
 function runSinglePass(expandedPieces, stock, options, binType, heuristic, splitRule, sortOrder, useStrips, availableOffcuts, presorted = false) {
   const {
@@ -296,7 +296,7 @@ function placeSingle(piece, boards, stock, options, binType, heuristic, splitRul
   unfitted.push(piece);
 }
 
-// Ã¢â€â‚¬Ã¢â€â‚¬ Main entry point Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Main entry point ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
 export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = []) {
   const MIN_OFFCUT_FOR_CUTS = 0;    // Cut sequence sees ALL waste areas (even small ones)
@@ -312,7 +312,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
 
   const configs = [];
 
-  // Guillotine variants: 3 heuristics Ãƒâ€” 2 splits Ãƒâ€” 7 sorts Ãƒâ€” 2 strip modes = 84
+  // Guillotine variants: 3 heuristics ÃƒÆ’Ã¢â‚¬â€ 2 splits ÃƒÆ’Ã¢â‚¬â€ 7 sorts ÃƒÆ’Ã¢â‚¬â€ 2 strip modes = 84
   for (const heuristic of ['bssf', 'baf', 'blf']) {
     for (const splitRule of ['sla', 'lla']) {
       for (const sortOrder of SORT_ORDERS) {
@@ -322,7 +322,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
     }
   }
 
-  // MaxRects variants: 3 heuristics Ãƒâ€” 7 sorts Ãƒâ€” 2 strip modes = 42
+  // MaxRects variants: 3 heuristics ÃƒÆ’Ã¢â‚¬â€ 7 sorts ÃƒÆ’Ã¢â‚¬â€ 2 strip modes = 42
   for (const heuristic of ['bssf', 'baf', 'blf']) {
     for (const sortOrder of SORT_ORDERS) {
       configs.push({ binType: 'maxrects', heuristic, splitRule: 'sla', sortOrder, useStrips: true });
@@ -331,7 +331,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
   }
 
   
-  // ── Strip-based packing strategy ──
+  // â”€â”€ Strip-based packing strategy â”€â”€
   // Groups pieces by width into vertical strips for industry-standard cut sequences
   const stripResult = runStripPack(expanded.map(p => ({ ...p })), stock, options);
   if (stripResult.boards.length > 0) {
@@ -393,7 +393,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
     }
   }
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬ Phase 3: Board elimination Ã¢â‚¬â€ permutation-based repack Ã¢â€â‚¬Ã¢â€â‚¬
+  // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Phase 3: Board elimination ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â permutation-based repack ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
   // If we're using 2+ boards, try shuffled orderings to see if all pieces
   // can fit in fewer boards. This catches cases where the sort order
   // happens to place a "blocking" piece early that fragments the space.
@@ -404,7 +404,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
     const splitRules = ['sla', 'lla'];
     const anchorSorts = isLarge ? ['area-desc', 'height-desc', 'width-desc'] : SORT_ORDERS;
 
-    // Strategy A: Anchor-piece Ãƒâ€” sort orders for the rest
+    // Strategy A: Anchor-piece ÃƒÆ’Ã¢â‚¬â€ sort orders for the rest
     const seenAnchors = new Set();
     for (let anchor = 0; anchor < expanded.length; anchor++) {
       const anchorKey = `${expanded[anchor].width}_${expanded[anchor].height}`;
@@ -515,7 +515,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
   const { kerf = 3, edgeTrim = 0 } = options;
 
   const boardResults = allBoards.map((board, idx) => {
-    // All offcuts (down to 0mm) — used by cut sequence to see ALL waste boundaries
+    // All offcuts (down to 0mm) â€” used by cut sequence to see ALL waste boundaries
     const allOffcutsForCuts = board.bin.freeRects
       .filter(r => r.width >= MIN_OFFCUT_FOR_CUTS && r.height >= MIN_OFFCUT_FOR_CUTS)
       .map(r => ({
@@ -537,7 +537,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
       isOffcut: board.isOffcut || false,
       offcutSource: board.offcutSource || null,
       pieces: board.pieces,
-      // ── CUT SEQUENCE: V2 active (V-first recursive guillotine partitioning)
+      // â”€â”€ CUT SEQUENCE: V2 active (V-first recursive guillotine partitioning)
       // To revert to V1: comment line below, uncomment the original generateHierarchicalCutSequence call
       cutSequence: generateCutSequenceV2(board, kerf, edgeTrim, displayOffcuts),
       // cutSequence: generateHierarchicalCutSequence(board, kerf, edgeTrim, allOffcutsForCuts),
@@ -574,7 +574,7 @@ export function optimizeCuts(pieces, stock, options = {}, availableOffcuts = [])
   };
 }
 
-// Ã¢â€â‚¬Ã¢â€â‚¬ Piece expansion Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Piece expansion ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
 function expandPieces(pieces, boardGrain) {
   const expanded = [];
@@ -612,7 +612,7 @@ function expandPieces(pieces, boardGrain) {
   return expanded;
 }
 
-// Ã¢â€â‚¬Ã¢â€â‚¬ Strip detection Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Strip detection ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
 function detectStripsFromExpanded(expandedPieces, boardWidth, boardHeight, kerf) {
   const strips = [];
@@ -658,23 +658,24 @@ function detectStripsFromExpanded(expandedPieces, boardWidth, boardHeight, kerf)
   return { strips, singles };
 }
 
-// ── Cut sequence generation (Panel-Reduction / CutList style) ────────────────
+// â”€â”€ Cut sequence generation (Panel-Reduction / CutList style) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 //
 // Each cut operates on the CURRENT PANEL and produces:
 //   piece (or zone) + remainder
 // This matches how CutList Optimizer and real saw operators work:
-//   "I have THIS panel → I make ONE cut → I get a piece + leftover"
+//   "I have THIS panel â†’ I make ONE cut â†’ I get a piece + leftover"
 //
 // Two cut types:
-//   ZONE CUT: both sides of the cut have pieces → recurse into both
-//   PEEL CUT: one side has piece(s), other is waste → extract piece, remainder is new panel
-// ─────────────────────────────────────────────────────────────────────────────
+//   ZONE CUT: both sides of the cut have pieces â†’ recurse into both
+//   PEEL CUT: one side has piece(s), other is waste â†’ extract piece, remainder is new panel
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// CUT SEQUENCE V2 — Industry-standard Recursive Guillotine Partitioning
-// Replaces generateHierarchicalCutSequence. Old function kept intact below for
-// easy rollback. To revert: change line ~540 back to generateHierarchicalCutSequence.
-// ═══════════════════════════════════════════════════════════════════════════════
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// CUT SEQUENCE V2 â€” Recursive Guillotine Partitioning (zone-only)
+// KEY DESIGN: throughCuts only returns cuts where BOTH sides have real pieces.
+// Edge-trim artifacts (V@5, H@5 etc.) never pollute the list.
+// Pre-trim before H-splits consolidates common right/bottom trims into one cut.
+// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = []) {
   const cuts = [];
   let cutNumber = 1;
@@ -683,30 +684,28 @@ function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = [
 
   const MIN_USABLE_OFFCUT = 50;
 
-  const protected_ = [
+  // Protected: real pieces + usable offcuts (â‰¥50mm)
+  const prot = [
     ...realPieces.map((p, i) => ({
       x: p.x, y: p.y, w: p.placedWidth, h: p.placedHeight,
-      isOffcut: false, idx: i, name: p.name,
+      real: true, idx: i,
     })),
     ...displayOffcuts
       .filter(o => o.width >= MIN_USABLE_OFFCUT && o.height >= MIN_USABLE_OFFCUT)
       .map((o, i) => ({
         x: o.x, y: o.y, w: o.width, h: o.height,
-        isOffcut: true, idx: realPieces.length + i, name: 'Retazo',
+        real: false, idx: realPieces.length + i,
       })),
   ];
 
-  function inRegion(region) {
-    return protected_.filter(it =>
+  function inReg(region) {
+    return prot.filter(it =>
       it.x + it.w > region.left && it.x < region.right &&
       it.y + it.h > region.top  && it.y < region.bottom
     );
   }
 
-  function realInRegion(region) {
-    return inRegion(region).filter(it => !it.isOffcut);
-  }
-
+  // A cut is valid if no item spans across it (has parts on both sides of the blade)
   function validCut(items, type, pos) {
     for (const it of items) {
       if (type === 'vertical') {
@@ -718,21 +717,27 @@ function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = [
     return true;
   }
 
-  function throughCuts(region, items, type) {
+  // ZONE cuts only: both sides must have at least one REAL piece.
+  // This prevents edge-trim positions (one side empty) from showing up.
+  function zoneCuts(region, items, type) {
     const isV = type === 'vertical';
     const lo = isV ? region.left : region.top;
     const hi = isV ? region.right : region.bottom;
 
+    // Candidate positions: item right-edges (primary) + left-edges (secondary)
     const rightEdges = new Set(items.map(it => isV ? it.x + it.w : it.y + it.h));
-    const candidates = new Set();
+    const cands = new Set();
     for (const it of items) {
       const r = isV ? it.x + it.w : it.y + it.h;
       const l = isV ? it.x : it.y;
-      if (r > lo && r < hi) candidates.add(r);
-      if (l > lo + kerf && l < hi) candidates.add(l);
+      if (r > lo && r < hi) cands.add(r);
+      if (l > lo + kerf && l < hi) cands.add(l);
     }
 
-    const valid = [...candidates].filter(pos => validCut(items, type, pos));
+    // Validity filter
+    const valid = [...cands].filter(pos => validCut(items, type, pos));
+
+    // Kerf-merge: group adjacent (â‰¤kerf apart), keep piece RIGHT-edge
     const sorted = valid.sort((a, b) => a - b);
     const kept = [];
     let i = 0;
@@ -740,28 +745,31 @@ function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = [
       let j = i + 1;
       while (j < sorted.length && sorted[j] - sorted[j - 1] <= kerf) j++;
       const group = sorted.slice(i, j);
-      const rEdge = group.find(p => rightEdges.has(p));
-      kept.push(rEdge !== undefined ? rEdge : group[group.length - 1]);
+      kept.push(group.find(p => rightEdges.has(p)) ?? group[group.length - 1]);
       i = j;
     }
 
-    // Keep cuts where at least one side has items (includes trim cuts)
+    // ZONE filter: both sides must have a real piece
     return kept.filter(pos => {
-      const left  = isV ? items.filter(it => it.x + it.w <= pos + kerf) : items.filter(it => it.y + it.h <= pos + kerf);
-      const right = isV ? items.filter(it => it.x >= pos) : items.filter(it => it.y >= pos);
-      return left.length > 0 || right.length > 0;
+      const left  = isV
+        ? items.filter(it => it.x + it.w <= pos + kerf && it.real)
+        : items.filter(it => it.y + it.h <= pos + kerf && it.real);
+      const right = isV
+        ? items.filter(it => it.x >= pos && it.real)
+        : items.filter(it => it.y >= pos && it.real);
+      return left.length > 0 && right.length > 0;
     });
   }
 
   function split2(region, type, pos) {
     if (type === 'vertical') {
       return [
-        { left: region.left, right: pos,         top: region.top, bottom: region.bottom },
-        { left: pos + kerf,  right: region.right, top: region.top, bottom: region.bottom },
+        { left: region.left,  right: pos,           top: region.top, bottom: region.bottom },
+        { left: pos + kerf,   right: region.right,  top: region.top, bottom: region.bottom },
       ].filter(r => r.right > r.left);
     } else {
       return [
-        { left: region.left, right: region.right, top: region.top,    bottom: pos },
+        { left: region.left, right: region.right, top: region.top,   bottom: pos },
         { left: region.left, right: region.right, top: pos + kerf, bottom: region.bottom },
       ].filter(r => r.bottom > r.top);
     }
@@ -771,10 +779,10 @@ function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = [
     const zones = [];
     let start = type === 'vertical' ? region.left : region.top;
     for (const pos of positions) {
-      const zone = type === 'vertical'
+      const z = type === 'vertical'
         ? { left: start, right: pos, top: region.top, bottom: region.bottom }
         : { left: region.left, right: region.right, top: start, bottom: pos };
-      if (type === 'vertical' ? zone.right > zone.left : zone.bottom > zone.top) zones.push(zone);
+      if (type === 'vertical' ? z.right > z.left : z.bottom > z.top) zones.push(z);
       start = pos + kerf;
     }
     const last = type === 'vertical'
@@ -784,68 +792,92 @@ function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = [
     return zones;
   }
 
-  function emitV2(region, type, pos, items, depth) {
+  function emitCut(region, type, pos, items, depth) {
     const pw = region.right - region.left;
     const ph = region.bottom - region.top;
     const relPos = type === 'vertical' ? pos - region.left : pos - region.top;
     const dir = type === 'vertical' ? 'V' : 'H';
-    const subRegions = split2(region, type, pos);
-    const sub0Real = subRegions[0] ? realInRegion(subRegions[0]).length : 0;
-    const sub1Real = subRegions[1] ? realInRegion(subRegions[1]).length : 0;
-    const hasSurplus = (subRegions[0] && sub0Real === 0) || (subRegions[1] && sub1Real === 0);
+    const subs = split2(region, type, pos);
+    const s0Real = subs[0] ? inReg(subs[0]).filter(it => it.real).length : 0;
+    const s1Real = subs[1] ? inReg(subs[1]).filter(it => it.real).length : 0;
+    const hasSurplus = (subs[0] && s0Real === 0) || (subs[1] && s1Real === 0);
     const level = Math.min(depth + 1, 3);
     const adj = [];
-    for (let i = 0; i < items.length; i++) {
-      const it = items[i];
+    for (const it of items) {
       if (type === 'vertical') {
         if (Math.abs(it.x + it.w - pos) <= kerf || Math.abs(it.x - pos) <= kerf) adj.push(it.idx);
       } else {
         if (Math.abs(it.y + it.h - pos) <= kerf || Math.abs(it.y - pos) <= kerf) adj.push(it.idx);
       }
     }
-    let desc = `Corte ${cutNumber}: ${dir}@${relPos}mm en panel ${pw}×${ph}`;
-    if (hasSurplus) desc += ' · surplus';
+    let desc = `Corte ${cutNumber}: ${dir}@${relPos}mm en panel ${pw}Ã—${ph}`;
+    if (hasSurplus) desc += ' Â· surplus';
     cuts.push({
-      number: cutNumber++,
-      type,
-      position: pos,
-      relPosition: relPos,
-      level,
-      description: desc,
-      kerf,
+      number: cutNumber++, type, position: pos, relPosition: relPos,
+      level, description: desc, kerf,
       region: { left: region.left, right: region.right, top: region.top, bottom: region.bottom },
-      panelWidth: pw,
-      panelHeight: ph,
-      affectedPieceIndices: adj,
-      isRetazo: hasSurplus,
+      panelWidth: pw, panelHeight: ph, affectedPieceIndices: adj, isRetazo: hasSurplus,
     });
-    return subRegions;
+    return subs;
   }
 
   function recurseV2(region, depth) {
     if (depth > 60) return;
-    const items = inRegion(region);
+    const items = inReg(region);
     if (items.length === 0) return;
+
+    // â”€â”€ Single item: emit trim cuts and done â”€â”€
     if (items.length === 1) {
       const it = items[0];
-      const itR = it.x + it.w, itB = it.y + it.h;
-      if (itR < region.right - kerf) emitV2(region, 'vertical',   itR, items, depth);
-      if (itB < region.bottom - kerf) emitV2(region, 'horizontal', itB, items, depth);
+      if (it.x + it.w < region.right - kerf) emitCut(region, 'vertical',   it.x + it.w, items, depth);
+      if (it.y + it.h < region.bottom - kerf) emitCut(region, 'horizontal', it.y + it.h, items, depth);
       return;
     }
-    const vCuts = throughCuts(region, items, 'vertical');
-    const hCuts = throughCuts(region, items, 'horizontal');
-    if (vCuts.length > 0) {
-      for (const pos of vCuts.sort((a, b) => a - b)) emitV2(region, 'vertical', pos, items, depth);
-      for (const strip of splitAll(region, 'vertical', vCuts)) recurseV2(strip, depth + 1);
+
+    // â”€â”€ ZONE V cuts: both sides have real pieces â”€â”€
+    const vZ = zoneCuts(region, items, 'vertical');
+    if (vZ.length > 0) {
+      for (const pos of vZ.sort((a, b) => a - b)) emitCut(region, 'vertical', pos, items, depth);
+      for (const strip of splitAll(region, 'vertical', vZ)) recurseV2(strip, depth + 1);
       return;
     }
-    if (hCuts.length > 0) {
-      for (const pos of hCuts.sort((a, b) => a - b)) emitV2(region, 'horizontal', pos, items, depth);
-      for (const strip of splitAll(region, 'horizontal', hCuts)) recurseV2(strip, depth + 1);
-      return;
+
+    // â”€â”€ No zone V â†’ check if there's a common right-trim before doing H zone cuts â”€â”€
+    // If all real items share the same right edge that's < region.right,
+    // emit one trim V to narrow the region first (avoids duplicate per-strip trims).
+    const realItems = items.filter(it => it.real);
+    if (realItems.length > 0) {
+      const maxRight  = Math.max(...realItems.map(it => it.x + it.w));
+      const maxBottom = Math.max(...realItems.map(it => it.y + it.h));
+      const allShareRight  = realItems.every(it => it.x + it.w === maxRight);
+      const allShareBottom = realItems.every(it => it.y + it.h === maxBottom);
+
+      if (allShareRight && maxRight < region.right - kerf && validCut(items, 'vertical', maxRight)) {
+        emitCut(region, 'vertical', maxRight, items, depth);
+        recurseV2({ ...region, right: maxRight }, depth + 1);
+        return;
+      }
+
+      // â”€â”€ ZONE H cuts â”€â”€
+      const hZ = zoneCuts(region, items, 'horizontal');
+      if (hZ.length > 0) {
+        // Pre-trim right before splitting horizontally (avoids duplicate right-trim per H-strip)
+        if (maxRight < region.right - kerf && validCut(items, 'vertical', maxRight)) {
+          emitCut(region, 'vertical', maxRight, items, depth);
+          recurseV2({ ...region, right: maxRight }, depth + 1);
+          return;
+        }
+        // Pre-trim bottom (common bottom for all items)
+        if (allShareBottom && maxBottom < region.bottom - kerf) {
+          // emit all H zone cuts then a final bottom trim
+        }
+        for (const pos of hZ.sort((a, b) => a - b)) emitCut(region, 'horizontal', pos, items, depth);
+        for (const strip of splitAll(region, 'horizontal', hZ)) recurseV2(strip, depth + 1);
+        return;
+      }
     }
-    // Fallback: best single cut
+
+    // â”€â”€ Fallback: no zone cuts found â€” try any separator cut â”€â”€
     const cands = [];
     for (const it of items) {
       for (const [type, pList] of [['vertical',[it.x+it.w,it.x]],['horizontal',[it.y+it.h,it.y]]]) {
@@ -853,24 +885,25 @@ function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = [
           const lo = type==='vertical'?region.left:region.top;
           const hi = type==='vertical'?region.right:region.bottom;
           if (pos<=lo||pos>=hi||!validCut(items,type,pos)) continue;
-          const lc = type==='vertical'?items.filter(i=>i.x+i.w<=pos+kerf).length:items.filter(i=>i.y+i.h<=pos+kerf).length;
-          const rc = type==='vertical'?items.filter(i=>i.x>=pos).length:items.filter(i=>i.y>=pos).length;
-          if (lc>0||rc>0) cands.push({type,pos,score:lc+rc,vFirst:type==='vertical'});
+          const lc = type==='vertical'?items.filter(i=>i.x+i.w<=pos+kerf&&i.real).length:items.filter(i=>i.y+i.h<=pos+kerf&&i.real).length;
+          const rc = type==='vertical'?items.filter(i=>i.x>=pos&&i.real).length:items.filter(i=>i.y>=pos&&i.real).length;
+          if (lc>0&&rc>0) cands.push({type,pos,score:lc+rc,vFirst:type==='vertical'?1:0});
         }
       }
     }
     if (!cands.length) return;
     cands.sort((a,b)=>(b.vFirst-a.vFirst)||(b.score-a.score));
     const best=cands[0];
-    const subs=emitV2(region,best.type,best.pos,items,depth);
-    for (const sub of subs) recurseV2(sub,depth+1);
+    const subs2=emitCut(region,best.type,best.pos,items,depth);
+    for (const sub of subs2) recurseV2(sub,depth+1);
   }
 
   recurseV2({ left: 0, right: board.stockWidth, top: 0, bottom: board.stockHeight }, 0);
   return cuts;
 }
 
-// ── V1 (original) — kept for easy rollback ──────────────────────────────────
+
+// â”€â”€ V1 (original) â€” kept for easy rollback â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function generateHierarchicalCutSequence(board, kerf, edgeTrim, offcuts = []) {
   const cuts = [];
   let cutNumber = 1;
@@ -888,7 +921,7 @@ function generateHierarchicalCutSequence(board, kerf, edgeTrim, offcuts = []) {
       x: o.x, y: o.y,
       placedWidth: o.width, placedHeight: o.height,
       _idx: pieces.length + i, _isOffcut: true,
-      name: `Retazo ${o.width}×${o.height}`,
+      name: `Retazo ${o.width}Ã—${o.height}`,
     })),
   ];
 
@@ -1007,12 +1040,12 @@ function generateHierarchicalCutSequence(board, kerf, edgeTrim, offcuts = []) {
     const side2Pcs = subRegions[1] ? getPiecesInRegion(subRegions[1]).rp.length : 0;
     const relPos = type === 'vertical' ? pos - region.left : pos - region.top;
     const dir = type === 'horizontal' ? 'H' : 'V';
-    let desc = `Corte ${cutNumber}: ${dir}@${relPos} en panel ${pw}×${ph}`;
+    let desc = `Corte ${cutNumber}: ${dir}@${relPos} en panel ${pw}Ã—${ph}`;
     if (side1Pcs === 0 && subRegions[0]) {
-      desc += ` → surplus ${regionW(subRegions[0])}×${regionH(subRegions[0])}`;
+      desc += ` â†’ surplus ${regionW(subRegions[0])}Ã—${regionH(subRegions[0])}`;
     }
     if (side2Pcs === 0 && subRegions[1]) {
-      desc += ` → surplus ${regionW(subRegions[1])}×${regionH(subRegions[1])}`;
+      desc += ` â†’ surplus ${regionW(subRegions[1])}Ã—${regionH(subRegions[1])}`;
     }
     cuts.push({
       number: cutNumber++,
@@ -1051,7 +1084,7 @@ function generateHierarchicalCutSequence(board, kerf, edgeTrim, offcuts = []) {
     }
     if (scored.length === 0) return;
 
-    // ── V-FIRST INDUSTRIAL SCORING ──
+    // â”€â”€ V-FIRST INDUSTRIAL SCORING â”€â”€
     // Priority order (like CutList / seccionadoras):
     //   1. V zone cuts (vertical edge-to-edge, both sides have pieces)
     //   2. V peel cuts (vertical edge-to-edge, one side waste)
