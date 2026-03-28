@@ -1,4 +1,4 @@
-﻿/**
+/**
  * CutWood Optimizer v3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Multi-Heuristic Best-of-N + MaxRects
  *
  * Strategy:
@@ -587,6 +587,242 @@ function expandPieces(pieces, boardGrain) {
     let actualHeight = piece.height;
     let forceRotated = false;
 
+    if (pieceGrain // ═══════════════════════════════════════════════════════════════════════════════
+// CUT SEQUENCE V2 — Binary Guillotine Partitioning
+//
+// Design principles:
+//   1. ONE cut at a time → always binary split → recurse into each half
+//   2. allShareRight → emit V trim first (handles groups like P20/P21/P22)
+//   3. allShareBottom → emit H trim first (handles P8+P11 after big separator V)
+//   4. Zone-V scoring: prefer the cut that separates groups with most different
+//      average piece heights (finds the "natural break" between piece families)
+//   5. Zone-H: prefer topmost cut first (top-to-bottom processing)
+//   6. Adj tolerance includes edgeTrim so border pieces register correctly
+// ═══════════════════════════════════════════════════════════════════════════════
+function generateCutSequenceV2(board, kerf = 3, edgeTrim = 0, displayOffcuts = []) {
+  const cuts = [];
+  let cutNumber = 1;
+  const realPieces = board.pieces;
+  if (!realPieces || !realPieces.length) return cuts;
+
+  const MIN_USABLE_OFFCUT = 50;
+
+  const prot = [
+    ...realPieces.map((p, i) => ({
+      x: p.x, y: p.y, w: p.placedWidth, h: p.placedHeight, real: true, idx: i,
+    })),
+    ...displayOffcuts
+      .filter(o => o.width >= MIN_USABLE_OFFCUT && o.height >= MIN_USABLE_OFFCUT)
+      .map((o, i) => ({
+        x: o.x, y: o.y, w: o.width, h: o.height, real: false, idx: realPieces.length + i,
+      })),
+  ];
+
+  const inReg = (reg) => prot.filter(it =>
+    it.x + it.w > reg.left && it.x < reg.right &&
+    it.y + it.h > reg.top  && it.y < reg.bottom
+  );
+
+  const realIn = (items) => items.filter(it => it.real);
+
+  const validCut = (items, type, pos) => {
+    for (const it of items) {
+      if (type === 'vertical') {
+        if (it.x < pos && it.x + it.w > pos + kerf) return false;
+      } else {
+        if (it.y < pos && it.y + it.h > pos + kerf) return false;
+      }
+    }
+    return true;
+  };
+
+  // Adj: real pieces only, tolerance = kerf + edgeTrim + 1 so border pieces register
+  const getAdj = (items, type, pos) => {
+    const tol = kerf + edgeTrim + 1;
+    return items
+      .filter(it => {
+        if (!it.real) return false;
+        return type === 'vertical'
+          ? (Math.abs(it.x + it.w - pos) <= tol || Math.abs(it.x - pos) <= tol)
+          : (Math.abs(it.y + it.h - pos) <= tol || Math.abs(it.y - pos) <= tol);
+      })
+      .map(it => it.idx);
+  };
+
+  const split2 = (reg, type, pos) => {
+    if (type === 'vertical') {
+      return [
+        { left: reg.left,    right: pos,        top: reg.top, bottom: reg.bottom },
+        { left: pos + kerf,  right: reg.right,  top: reg.top, bottom: reg.bottom },
+      ].filter(r => r.right > r.left && r.bottom > r.top);
+    }
+    return [
+      { left: reg.left, right: reg.right, top: reg.top,    bottom: pos        },
+      { left: reg.left, right: reg.right, top: pos + kerf, bottom: reg.bottom },
+    ].filter(r => r.right > r.left && r.bottom > r.top);
+  };
+
+  const emitCut = (reg, type, pos, depth) => {
+    const pw  = reg.right - reg.left;
+    const ph  = reg.bottom - reg.top;
+    const relPos = type === 'vertical' ? pos - reg.left : pos - reg.top;
+    const dir    = type === 'vertical' ? 'V' : 'H';
+    const items  = inReg(reg);
+    const adj    = getAdj(items, type, pos);
+    const subs   = split2(reg, type, pos);
+    const s0r    = subs[0] ? realIn(inReg(subs[0])).length : 0;
+    const s1r    = subs[1] ? realIn(inReg(subs[1])).length : 0;
+    const isRetazo = s0r === 0 || s1r === 0;
+    cuts.push({
+      number: cutNumber++, type, position: pos, relPosition: relPos,
+      level: Math.min(depth + 1, 6),
+      description: `Corte ${cutNumber - 1}: ${dir}@${relPos}mm en panel ${pw}\u00d7${ph}`,
+      kerf,
+      region: { left: reg.left, right: reg.right, top: reg.top, bottom: reg.bottom },
+      panelWidth: pw, panelHeight: ph,
+      affectedPieceIndices: adj, isRetazo,
+    });
+    return subs;
+  };
+
+  const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
+  // Collect all valid cut candidates in region (zone + peel, V + H)
+  const findCands = (reg, items) => {
+    const ri   = realIn(items);
+    const seen = new Set();
+    const out  = [];
+    for (const it of items) {
+      for (const [type, poses] of [
+        ['vertical',   [it.x + it.w, it.x]],
+        ['horizontal', [it.y + it.h, it.y]],
+      ]) {
+        const lo = type === 'vertical' ? reg.left : reg.top;
+        const hi = type === 'vertical' ? reg.right : reg.bottom;
+        for (const pos of poses) {
+          if (pos <= lo || pos >= hi) continue;
+          const key = `${type}_${pos}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (!validCut(items, type, pos)) continue;
+          let lc = 0, rc = 0, lh = [], rh = [];
+          for (const jt of ri) {
+            if (type === 'vertical') {
+              if (jt.x + jt.w <= pos + kerf) { lc++; lh.push(jt.h); }
+              if (jt.x >= pos)               { rc++; rh.push(jt.h); }
+            } else {
+              if (jt.y + jt.h <= pos + kerf) { lc++; lh.push(jt.w); }
+              if (jt.y >= pos)               { rc++; rh.push(jt.w); }
+            }
+          }
+          if (lc === 0 && rc === 0) continue;
+          out.push({ type, pos, lc, rc, lh, rh, isZone: lc > 0 && rc > 0 });
+        }
+      }
+    }
+    return out;
+  };
+
+  // Score a candidate: higher = better cut to make first
+  const scoreCand = (c) => {
+    let s = 0;
+    if (c.isZone) s += 1_000_000;
+    // V preferred over H (industrial: rip cuts before cross-cuts)
+    if (c.type === 'vertical') s += 100_000;
+    // Zone-V: prefer cut that separates groups with most different avg heights
+    // (finds the "natural break" between piece families, e.g. P8+P11 vs P9)
+    if (c.isZone && c.type === 'vertical') {
+      s += Math.abs(avg(c.lh) - avg(c.rh)) * 10;
+    }
+    // Zone-H: prefer topmost (smallest pos) — process rows top-to-bottom
+    if (c.isZone && c.type === 'horizontal') {
+      s -= c.pos * 0.001;
+    }
+    // Balance bonus: prefer cuts that leave at least 1 real piece on each side
+    s += Math.min(c.lc, c.rc) * 50;
+    return s;
+  };
+
+  // Kerf-merge same-type candidates that are within kerf of each other
+  const kerfMerge = (cands) => {
+    const merged = [];
+    for (const type of ['vertical', 'horizontal']) {
+      const list = cands.filter(c => c.type === type).sort((a, b) => a.pos - b.pos);
+      let i = 0;
+      while (i < list.length) {
+        let j = i + 1;
+        while (j < list.length && list[j].pos - list[j - 1].pos <= kerf) j++;
+        const group = list.slice(i, j);
+        group.sort((a, b) => scoreCand(b) - scoreCand(a));
+        merged.push(group[0]);
+        i = j;
+      }
+    }
+    return merged;
+  };
+
+  const recurse = (reg, depth) => {
+    if (depth > 60) return;
+    const items = inReg(reg);
+    const ri    = realIn(items);
+    if (ri.length === 0) return;
+
+    // ── Single real piece: emit H trim then V trim ──
+    if (ri.length === 1) {
+      const it = ri[0];
+      // Bottom trim first (separates piece from waste below / large retazo)
+      if (it.y + it.h < reg.bottom - kerf && validCut(items, 'horizontal', it.y + it.h)) {
+        const subs = emitCut(reg, 'horizontal', it.y + it.h, depth);
+        for (const s of subs) if (realIn(inReg(s)).length > 0) recurse(s, depth + 1);
+        return;
+      }
+      // Right trim
+      if (it.x + it.w < reg.right - kerf && validCut(items, 'vertical', it.x + it.w)) {
+        const subs = emitCut(reg, 'vertical', it.x + it.w, depth);
+        for (const s of subs) if (realIn(inReg(s)).length > 0) recurse(s, depth + 1);
+        return;
+      }
+      return;
+    }
+
+    // ── Multiple real pieces ──
+    const maxRight  = Math.max(...ri.map(i => i.x + i.w));
+    const maxBottom = Math.max(...ri.map(i => i.y + i.h));
+    const allShareRight  = ri.every(i => i.x + i.w === maxRight);
+    const allShareBottom = ri.every(i => i.y + i.h === maxBottom);
+
+    // allShareRight: all pieces flush to same right edge inside region
+    // → emit one V trim to isolate waste strip on the right (e.g. R1 next to P20/21/22)
+    if (allShareRight && maxRight < reg.right - kerf && validCut(items, 'vertical', maxRight)) {
+      const subs = emitCut(reg, 'vertical', maxRight, depth);
+      for (const s of subs) recurse(s, depth + 1);
+      return;
+    }
+
+    // allShareBottom: all pieces flush to same bottom edge inside region
+    // → emit one H trim first (e.g. P8+P11 after big separator V — one H cut
+    //   across all pieces is more efficient than V cuts then 4 separate H trims)
+    if (allShareBottom && maxBottom < reg.bottom - kerf && validCut(items, 'horizontal', maxBottom)) {
+      const subs = emitCut(reg, 'horizontal', maxBottom, depth);
+      for (const s of subs) recurse(s, depth + 1);
+      return;
+    }
+
+    // ── Find, merge, score, pick ONE best cut ──
+    const raw   = findCands(reg, items);
+    const cands = kerfMerge(raw);
+    if (cands.length === 0) return;
+
+    cands.sort((a, b) => scoreCand(b) - scoreCand(a));
+    const best = cands[0];
+
+    const subs = emitCut(reg, best.type, best.pos, depth);
+    for (const s of subs) recurse(s, depth + 1);
+  };
+
+  recurse({ left: 0, right: board.stockWidth, top: 0, bottom: board.stockHeight }, 0);
+  return cuts;
+}
     if (pieceGrain !== 'none' && boardGrain !== 'none') {
       if (pieceGrain !== boardGrain) {
         actualWidth = piece.height;
